@@ -1,0 +1,262 @@
+/* * Minimalist Black & White CSS for Personal Website
+ * Performance-oriented, mobile-first, readability-focused
+ */
+
+/* CSS Variables for black and white theme */
+:root {
+    /* Black & White Color Palette */
+    --black: #000000;
+    --white: #ffffff;
+    --text-color: #222222;
+    --text-light: #666666;
+    --text-lighter: #999999;
+    --background-color: #ffffff;
+    --background-alt: #f8f8f8;
+    --border-color: #e0e0e0;
+    --border-dark: #cccccc;
+    
+    /* Typography - Optimized for readability */
+    --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    --font-size-base: 18px;
+    --line-height-base: 1.7;
+    
+    /* Spacing - Generous for readability */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2.5rem;
+    --spacing-xl: 4rem;
+    --spacing-xxl: 6rem;
+    
+    /* Layout */
+    --container-max-width: 800px;
+    --border-radius: 0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --transition: all 0.15s ease;
+}
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: var(--font-size-base);
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: var(--line-height-base);
+    color: var(--text-color);
+    background-color: var(--background-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-color);
+    letter-spacing: -0.01em;
+}
+
+h1 { font-size: 2.5rem; margin-bottom: var(--spacing-lg); font-weight: 700; }
+h2 { font-size: 1.75rem; margin-bottom: var(--spacing-md); }
+h3 { font-size: 1.25rem; margin-bottom: var(--spacing-sm); }
+
+p { margin-bottom: var(--spacing-md); max-width: 70ch; }
+.text-center { text-align: center; }
+
+a {
+    color: var(--text-color);
+    text-decoration: underline;
+    text-decoration-color: var(--text-lighter);
+    transition: var(--transition);
+}
+
+a:hover { color: var(--black); text-decoration-color: var(--black); }
+
+/* Layout Containers */
+main {
+    flex: 1;
+    padding: var(--spacing-xl) var(--spacing-md);
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    width: 100%;
+}
+
+.container { 
+    width: 100%; 
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+}
+
+/* Header & Nav */
+header {
+    background-color: var(--background-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: var(--spacing-lg) var(--spacing-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Updated for Navigation Alignment */
+header .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between; /* Title left, Nav right */
+}
+
+header h1 {
+    margin-bottom: 0; /* Align with nav */
+    font-size: 1.5rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: var(--spacing-md);
+    padding: 0;
+}
+
+nav a { text-decoration: none; font-weight: 500; }
+
+/* Article Grid Section */
+.articles-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Stacked on mobile */
+    gap: var(--spacing-lg);
+}
+
+article {
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    padding: var(--spacing-lg);
+    transition: var(--transition);
+}
+
+article:hover { border-color: var(--border-dark); }
+
+/* Button Styles (Applied to Read More links and Form Submit) */
+.button, button {
+    display: inline-block;
+    background-color: var(--black);
+    color: var(--white);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--black);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.button:hover, button:hover {
+    background-color: var(--white);
+    color: var(--black);
+}
+
+/* --- Uniform Contact Form Styles --- */
+
+.contact-section {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+
+.form-group input, 
+.form-group textarea {
+    width: 100%;
+    padding: var(--spacing-sm);
+    border: 1px solid var(--border-color);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-group input:focus, 
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--black);
+}
+
+.form-actions {
+    margin-top: var(--spacing-sm);
+}
+
+/* --- Footer --- */
+footer {
+    border-top: 1px solid var(--border-color);
+    padding: var(--spacing-lg);
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.875rem;
+}
+
+/* --- Responsive Design --- */
+
+@media (min-width: 768px) {
+    :root { --container-max-width: 900px; }
+    .articles-grid { grid-template-columns: repeat(2, 1fr); } /* 2 columns */
+    main { padding: var(--spacing-xl); }
+}
+
+@media (min-width: 1024px) {
+    :root {
+        --font-size-base: 20px;
+        --container-max-width: 1100px;
+    }
+    main {
+        padding: var(--spacing-xxl) var(--spacing-lg);
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --black: #ffffff;
+        --white: #000000;
+        --text-color: #f0f0f0;
+        --text-light: #b0b0b0;
+        --text-lighter: #808080;
+        --background-color: #121212;
+        --background-alt: #1a1a1a;
+        --border-color: #333333;
+        --border-dark: #444444;
+    }
+    body { color-scheme: dark; }
+    
+    .form-group input, 
+    .form-group textarea {
+        background-color: var(--background-alt);
+    }
+}
